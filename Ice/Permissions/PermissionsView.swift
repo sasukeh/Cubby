@@ -167,8 +167,12 @@ struct PermissionsView: View {
                 .allowsHitTesting(!permission.hasPermission)
 
                 if !permission.isRequired {
-                    CalloutBox("Cubby can work in a limited mode without this permission.") {
+                    CalloutBox("Optional. Skip it and Cubby still hides and shows items — you just lose icons and menu bar restyling.") {
                         Image(systemName: "checkmark.shield")
+                            .foregroundStyle(.green)
+                    }
+                    CalloutBox("Cubby only ever captures menu bar items and the menu bar strip itself. It never records your screen, and nothing leaves your Mac.") {
+                        Image(systemName: "lock.shield")
                             .foregroundStyle(.green)
                     }
                 }

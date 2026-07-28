@@ -145,8 +145,9 @@ final class ScreenRecordingPermission: Permission {
         super.init(
             title: "Screen Recording",
             details: [
-                "Change the menu bar's appearance.",
-                "Display images of individual menu bar items.",
+                "Show your menu bar items as icons in the Cubby Bar, search, and layout editor.",
+                "Match the menu bar's colors when restyling it.",
+                "macOS offers no other way to read another app's menu bar icon.",
             ],
             isRequired: false,
             settingsURL: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"),

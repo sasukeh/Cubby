@@ -43,7 +43,37 @@ No changes have been made to the menu bar management logic. All of the macOS 26 
 Download the latest release from the [releases page](https://github.com/sasukeh/Cubby/releases/latest),
 unzip it, and move `Cubby.app` into your `Applications` folder.
 
-On first launch, grant the Accessibility and Screen Recording permissions that the app requests — Cubby cannot enumerate or move menu bar items without them.
+On first launch, Cubby asks for two permissions. See [Permissions](#permissions) for what each one does.
+
+## Permissions
+
+**Accessibility — required.** Cubby reads the position of every menu bar item and moves items
+between sections. There is no way to manage the menu bar without it.
+
+**Screen Recording — optional.** Cubby works without it: hiding, showing, auto-rehide, and hotkeys
+all function. What you lose is anything that needs to *see* an item:
+
+- Icons in the Cubby Bar, the search panel, and the layout editor. Without the permission these
+  surfaces have no images to show.
+- Menu bar restyling (tint, border, custom shapes), which samples the menu bar and the wallpaper
+  behind it to blend correctly.
+
+### Why Screen Recording, and is there an alternative?
+
+There isn't one, and it's worth being precise about why. macOS exposes no API that returns another
+application's menu bar icon. The Accessibility API can tell you an item's position and sometimes its
+title, but never its rendered image. Reading those pixels means capturing the window, and every
+capture API on macOS — the older `CGWindowList` calls and the modern ScreenCaptureKit alike — sits
+behind the same Screen Recording permission. Switching APIs would change nothing about what the
+system asks you to approve.
+
+What Cubby does with it is narrower than the permission's name suggests. Every capture targets
+specific window IDs — the menu bar item windows and the menu bar strip of the wallpaper — never the
+full screen and never another app's windows. Images stay in memory to draw Cubby's own interface.
+Nothing is written to disk and nothing leaves your Mac.
+
+If that trade isn't worth it to you, skip the permission. Cubby will fall back to listing items by
+name, and the appearance settings will be unavailable.
 
 ## Known issues
 
@@ -86,7 +116,7 @@ On first launch, grant the Accessibility and Screen Recording permissions that t
 - [x] Enable/disable the Cubby Bar
 - [x] Show/hide section divider icons
 - [x] Toggle application menus
-- [ ] Enable/disable auto rehide
+- [x] Enable/disable auto rehide
 - [ ] Temporarily show individual menu bar items
 
 ### Other

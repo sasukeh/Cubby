@@ -60,8 +60,30 @@
 
 <h2>After installing</h2>
 <p>
-  Grant Cubby <strong>Accessibility</strong> and <strong>Screen Recording</strong> access in
-  System Settings → Privacy &amp; Security. Cubby cannot enumerate or move menu bar items without them.
+  Cubby asks for two permissions in System Settings → Privacy &amp; Security.
+</p>
+<p>
+  <strong>Accessibility</strong> is required — it is how Cubby reads item positions and moves items
+  between sections.
+</p>
+<p>
+  <strong>Screen Recording</strong> is optional. Hiding, showing, auto-rehide, and hotkeys all work
+  without it; what you lose is item <em>icons</em> in the Cubby Bar, search, and layout editor, plus
+  menu bar restyling.
+</p>
+
+<h2>Why does it ask for Screen Recording?</h2>
+<p>
+  Because macOS offers no other way to read another app's menu bar icon. The Accessibility API can
+  report an item's position and sometimes its title, but never its rendered image — and every
+  capture API on macOS, old and new alike, sits behind this same permission. Using a different one
+  would not change what the system asks you to approve.
+</p>
+<p class="note">
+  Every capture Cubby makes targets specific window IDs — the menu bar items and the menu bar strip
+  of the wallpaper — never the full screen and never other apps' windows. The images stay in memory
+  to draw Cubby's own interface. Nothing is written to disk and nothing leaves your Mac. You can
+  verify all of this in <a href="https://github.com/sasukeh/Cubby">the source</a>.
 </p>
 
 <h2>Links</h2>

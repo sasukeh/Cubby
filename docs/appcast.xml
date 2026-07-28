@@ -3,12 +3,20 @@
     <channel>
         <title>Cubby</title>
         <item>
+            <title>1.1.0</title>
+            <pubDate>Tue, 28 Jul 2026 22:16:52 +0900</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://sasukeh.github.io/Cubby/ReleaseNotes.html</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/sasukeh/Cubby/releases/download/1.1.0/Cubby.zip" length="4429631" type="application/octet-stream" sparkle:edSignature="pLjmXHKGe3wDCcHxCIZNl0l6QZ+EnAOW/u6CTURori7Xyflu9zUPVadqg0NlX0rSwEfJCFtxtZPWlE5aCJSqDw=="/>
+        </item>
+        <item>
             <title>1.0.0</title>
             <pubDate>Tue, 28 Jul 2026 21:05:08 +0900</pubDate>
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://sasukeh.github.io/Cubby/ReleaseNotes.html</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/sasukeh/Cubby/releases/download/1.0.0/Cubby.zip" length="4426348" type="application/octet-stream" sparkle:edSignature="bciKHJA3uJopSq8ePH+5vfuCnRm3CEietMFS9SSPlN0I3vjjTYfK4UBEfQjYJGn90eCCCd7pJH9rTIk9t3rHCw=="/>
         </item>
     </channel>
