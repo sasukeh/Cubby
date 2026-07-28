@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Cubby</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Tue, 28 Jul 2026 21:05:08 +0900</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://sasukeh.github.io/Cubby/ReleaseNotes.html</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/sasukeh/Cubby/releases/download/1.0.0/Cubby.zip" length="4388558" type="application/octet-stream" sparkle:edSignature="o9xR5GTy57Is/ivWqJ94iwT0+Wirfqdv/ZQ8CA8OgZ7AKyLePDGmmxZknCNpDso3tMNt1lWQbEqBf9YqupxqAQ=="/>
+        </item>
+    </channel>
+</rss>

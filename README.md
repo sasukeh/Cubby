@@ -40,7 +40,8 @@ No changes have been made to the menu bar management logic. All of the macOS 26 
 
 ## Install
 
-Download the latest release, unzip it, and move `Cubby.app` into your `Applications` folder.
+Download the latest release from the [releases page](https://github.com/sasukeh/Cubby/releases/latest),
+unzip it, and move `Cubby.app` into your `Applications` folder.
 
 On first launch, grant the Accessibility and Screen Recording permissions that the app requests — Cubby cannot enumerate or move menu bar items without them.
 
@@ -97,6 +98,10 @@ On first launch, grant the Accessibility and Screen Recording permissions that t
 ## Why does Cubby only support macOS 14 and later?
 
 Cubby uses a number of system APIs that are available starting in macOS 14. As such, there are no plans to support earlier versions of macOS.
+
+## Building and releasing
+
+See [RELEASING.md](RELEASING.md).
 
 ## License
 

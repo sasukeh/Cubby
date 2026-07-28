@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cubby Release Notes</title>
+<style>
+  body { font: 14px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; margin: 1.5em; color: #1c1c1e; }
+  h2 { font-size: 1.15em; margin-top: 1.6em; }
+  code { background: rgba(0,0,0,.06); padding: .1em .35em; border-radius: 4px; }
+  .meta { color: #6b6b70; font-size: .9em; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1c1e; color: #f2f2f7; }
+    code { background: rgba(255,255,255,.1); }
+    .meta { color: #a0a0a6; }
+  }
+</style>
+</head>
+<body>
+
+<h2>1.0.0</h2>
+<p class="meta">28 July 2026 — first Cubby release</p>
+
+<p>
+  Cubby is a fork of <a href="https://github.com/jordanbaird/Ice">Ice</a> that ships the
+  macOS 26 (Tahoe) compatibility work from Ice's <code>macos-26</code> branch as a normal,
+  signed release. Ice's own stable channel has not moved since October 2024, so that fix
+  never reached users through its updater.
+</p>
+
+<h2>What this fixes on macOS 26</h2>
+<ul>
+  <li>Menu bar item enumeration works again. On Tahoe, item windows became owned by Control
+      Center, which broke the search panel, the item bar, and the layout editor — all three
+      came up empty.</li>
+  <li>Menu bar item moves and clicks are routed through an XPC helper rather than synthetic
+      events that Tahoe no longer delivers reliably.</li>
+</ul>
+
+<h2>Known issues</h2>
+<ul>
+  <li>Items parked in the hidden strip cannot always be matched to their owning application,
+      so they may appear without an app name. Inherited from upstream's pre-release.</li>
+</ul>
+
+<h2>Credit</h2>
+<p>
+  All of the Tahoe compatibility work is Jordan Baird's. Cubby packages and distributes it.
+  Cubby is not affiliated with or endorsed by him. If Ice resumes stable releases, use Ice.
+</p>
+
+</body>
+</html>
