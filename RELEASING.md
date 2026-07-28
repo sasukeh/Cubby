@@ -43,6 +43,17 @@ Verify before going further:
     codesign -dvvv build/Build/Products/Release/Cubby.app     # expect Developer ID + flags=0x10000(runtime)
     codesign -d --entitlements - build/Build/Products/Release/Cubby.app   # expect no entitlements
 
+## Re-sign the Sparkle helpers
+
+    scripts/sign-release.sh build/Build/Products/Release/Cubby.app
+
+This step is not optional. Sparkle ships `Autoupdate`, `Updater.app`, `Downloader.xpc`, and
+`Installer.xpc` pre-signed ad-hoc, and Xcode does not re-sign code nested inside a framework —
+so a build that looks correctly signed from the outside still fails notarization with eight
+copies of "The binary is not signed with a valid Developer ID certificate" and "The signature
+does not include a secure timestamp". The script signs them innermost-first, preserving
+Autoupdate's entitlement, then re-seals the framework and the app.
+
 ## Notarize and staple
 
     cd build/Build/Products/Release
