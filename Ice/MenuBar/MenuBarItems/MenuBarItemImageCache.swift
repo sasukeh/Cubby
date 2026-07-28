@@ -185,6 +185,67 @@ final class MenuBarItemImageCache: ObservableObject {
         return result
     }
 
+    /// Produces an image for each item from the icon of the application that
+    /// created it, for use when Screen Recording has not been granted.
+    ///
+    /// The result is the app's icon rather than the glyph actually drawn in the
+    /// menu bar — reading those pixels is what Screen Recording is for. It is
+    /// enough to tell items apart, which is all the Cubby Bar, the search panel,
+    /// and the layout editor need in order to stay usable.
+    private nonisolated func iconFallback(_ items: [MenuBarItem], scale: CGFloat) -> CaptureResult {
+        var result = CaptureResult()
+
+        for item in items {
+            guard
+                let icon = item.sourceApplication?.icon,
+                let bounds = Bridging.getWindowBounds(for: item.windowID)
+            else {
+                result.excluded.append(item)
+                continue
+            }
+
+            // Draw the icon centered in the item's own footprint, so the layout
+            // editor and the bar lay items out at the widths they really occupy.
+            let size = CGSize(width: bounds.width * scale, height: bounds.height * scale)
+            let inset = size.height * 0.15
+            let side = max(1, size.height - inset * 2)
+            let rect = CGRect(
+                x: (size.width - side) / 2,
+                y: inset,
+                width: side,
+                height: side
+            )
+
+            guard
+                let context = CGContext(
+                    data: nil,
+                    width: Int(size.width.rounded()),
+                    height: Int(size.height.rounded()),
+                    bitsPerComponent: 8,
+                    bytesPerRow: 0,
+                    space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+                ),
+                let cgIcon = icon.cgImage(forProposedRect: nil, context: nil, hints: nil)
+            else {
+                result.excluded.append(item)
+                continue
+            }
+
+            context.interpolationQuality = .high
+            context.draw(cgIcon, in: rect)
+
+            guard let image = context.makeImage() else {
+                result.excluded.append(item)
+                continue
+            }
+
+            result.images[item.tag] = CapturedImage(cgImage: image, scale: scale)
+        }
+
+        return result
+    }
+
     /// Captures the images of the given menu bar items and returns the result.
     private nonisolated func captureImages(of items: [MenuBarItem], scale: CGFloat, appState: AppState) async -> CaptureResult {
         // Use individual capture after a move operation, since composite capture
@@ -232,12 +293,11 @@ final class MenuBarItemImageCache: ObservableObject {
     /// Updates the cache for the given sections, without checking whether
     /// caching is necessary.
     func updateCacheWithoutChecks(sections: [MenuBarSection.Name]) async {
-        guard
-            let appState,
-            await appState.hasPermission(.screenRecording)
-        else {
+        guard let appState else {
             return
         }
+
+        let canCapture = await appState.hasPermission(.screenRecording)
 
         guard
             let displayID = await appState.itemManager.itemCache.displayID,
@@ -254,7 +314,14 @@ final class MenuBarItemImageCache: ObservableObject {
                 continue
             }
 
-            let sectionImages = await captureImages(for: section, scale: scale, appState: appState)
+            let sectionImages = if canCapture {
+                await captureImages(for: section, scale: scale, appState: appState)
+            } else {
+                iconFallback(
+                    await appState.itemManager.itemCache.managedItems(for: section),
+                    scale: scale
+                ).images
+            }
 
             guard !sectionImages.isEmpty else {
                 logger.warning("Failed item image cache for \(section.logString, privacy: .public)")
@@ -326,9 +393,9 @@ final class MenuBarItemImageCache: ObservableObject {
     /// failed for the given section.
     @MainActor
     func cacheFailed(for section: MenuBarSection.Name) -> Bool {
-        guard ScreenCapture.cachedCheckPermissions() else {
-            return true
-        }
+        // Without Screen Recording the cache is filled from application icons
+        // instead of captures, so an empty cache is still a real failure — the
+        // missing permission on its own no longer is.
         let items = appState?.itemManager.itemCache[section] ?? []
         guard !items.isEmpty else {
             return false
