@@ -222,7 +222,7 @@ extension MenuBarItemTag {
 
 // MARK: MenuBarItemTag.Namespace Constants
 extension MenuBarItemTag.Namespace {
-    /// The namespace for the "Ice" process.
+    /// The namespace for the "Cubby" process.
     static let ice = string(Constants.bundleIdentifier)
 
     /// The namespace for the "Control Center" process.

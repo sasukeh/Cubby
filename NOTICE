@@ -1,0 +1,59 @@
+Cubby
+=====
+
+Cubby is a derivative work of Ice, a menu bar manager for macOS.
+
+Original work
+-------------
+
+    Ice
+    Copyright (c) Jordan Baird and Ice contributors
+    https://github.com/jordanbaird/Ice
+    Licensed under the GNU General Public License, version 3.
+
+Ice is not affiliated with, and does not endorse, Cubby. The names "Ice" and
+"Jordan Baird" are used here solely to identify the origin of this work, as
+required by the GPL, and not to suggest any association.
+
+Derivative work
+---------------
+
+    Cubby
+    Copyright (c) 2026 Kyohei Moriyama
+    https://github.com/sasukeh/Cubby
+    Licensed under the GNU General Public License, version 3.
+
+Statement of changes (GPL-3.0 section 5(a))
+-------------------------------------------
+
+Cubby is based on Ice's `macos-26` branch at commit 6d74d25 (2025-09-20),
+released upstream as the pre-release version 0.11.13-dev.2.
+
+Changes made by Kyohei Moriyama on 2026-07-28:
+
+  * Rebranded the application from "Ice" to "Cubby". This covers the bundle
+    identifiers (com.jordanbaird.Ice -> io.github.sasukeh.Cubby, and the
+    corresponding XPC service identifier), the product name, and user-facing
+    strings throughout the interface.
+  * Replaced the application icon with an original icon.
+  * Replaced the Sparkle software update feed URL and the SUPublicEDKey
+    signing key with values controlled by this project, so that updates are
+    signed and served independently of upstream.
+  * Renamed the "Ice Cube" control item icon option to "Cube". The underlying
+    artwork is unchanged from upstream.
+  * Reset the version to 1.0.0 with a fresh build number.
+
+No changes were made to the menu bar management logic. The macOS 26 (Tahoe)
+compatibility work that Cubby exists to distribute was written by Jordan Baird
+and is used here unmodified.
+
+Third-party components
+----------------------
+
+The following libraries are used under their own licenses:
+
+  * Sparkle          - MIT License - https://github.com/sparkle-project/Sparkle
+  * AXSwift          - MIT License - https://github.com/tmandry/AXSwift
+  * CompactSlider    - MIT License - https://github.com/buh/CompactSlider
+  * Ifrit            - MIT License - https://github.com/ukushu/Ifrit
+  * LaunchAtLogin    - MIT License - https://github.com/sindresorhus/LaunchAtLogin-Modern

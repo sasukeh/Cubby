@@ -14,11 +14,11 @@ final class ControlItem {
     /// An identifier for a control item.
     enum Identifier: String, CaseIterable {
         /// The identifier for the control item for the visible section.
-        case visible = "Ice.ControlItem.Visible"
+        case visible = "Cubby.ControlItem.Visible"
         /// The identifier for the control item for the hidden section.
-        case hidden = "Ice.ControlItem.Hidden"
+        case hidden = "Cubby.ControlItem.Hidden"
         /// The identifier for the control item for the always-hidden section.
-        case alwaysHidden = "Ice.ControlItem.AlwaysHidden"
+        case alwaysHidden = "Cubby.ControlItem.AlwaysHidden"
 
         /// A tag for the control item with this identifier.
         var tag: MenuBarItemTag {
@@ -500,10 +500,10 @@ final class ControlItem {
             appState.settings.hotkeys.hotkey(withAction: action)
         }
 
-        let menu = NSMenu(title: "Ice")
+        let menu = NSMenu(title: "Cubby")
 
         let settingsItem = NSMenuItem(
-            title: "Ice Settings…",
+            title: "Cubby Settings…",
             action: #selector(AppDelegate.openSettingsWindow),
             keyEquivalent: ","
         )
@@ -567,7 +567,7 @@ final class ControlItem {
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
-            title: "Quit Ice",
+            title: "Quit Cubby",
             action: #selector(NSApp.terminate),
             keyEquivalent: "q"
         )
